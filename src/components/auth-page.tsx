@@ -16,6 +16,8 @@ export function AuthPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
+  const [resendLoading, setResendLoading] = useState(false);
+  const [showResend, setShowResend] = useState(false);
 
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => {
@@ -23,10 +25,32 @@ export function AuthPage() {
     });
   }, [navigate]);
 
+  const resendConfirmation = async () => {
+    setError("");
+    setSuccess("");
+    if (!email.includes("@")) {
+      setError("Informe o e-mail usado no cadastro para reenviar a confirmação.");
+      return;
+    }
+    setResendLoading(true);
+    const { error: resendError } = await supabase.auth.resend({
+      type: "signup",
+      email: email.trim(),
+      options: { emailRedirectTo: window.location.origin },
+    });
+    setResendLoading(false);
+    if (resendError) {
+      setError("Não foi possível reenviar agora. Aguarde um minuto e tente novamente.");
+      return;
+    }
+    setSuccess("Enviamos uma nova confirmação. Abra o e-mail mais recente e clique no link para liberar seu acesso.");
+  };
+
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     setError("");
     setSuccess("");
+    setShowResend(false);
     if (!email.includes("@")) return setError("Informe um e-mail válido.");
     if (mode === "register") {
       if (name.trim().length < 2) return setError("Informe seu nome.");
@@ -37,7 +61,12 @@ export function AuthPage() {
     if (mode === "login") {
       const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
       if (authError) {
-        setError("E-mail ou senha incorretos. Se você acabou de se cadastrar, confirme seu e-mail.");
+        if (authError.code === "email_not_confirmed") {
+          setError("Seu e-mail ainda não foi confirmado. Abra a mensagem que enviamos e clique no link de confirmação.");
+          setShowResend(true);
+        } else {
+          setError("E-mail ou senha incorretos. Confira os dados e tente novamente.");
+        }
         setLoading(false);
         return;
       }
@@ -56,6 +85,7 @@ export function AuthPage() {
     }
     if (!data.session) {
       setSuccess("Conta criada! Abra o e-mail que enviamos para confirmar seu cadastro e depois entre no EcoLevel.");
+      setShowResend(true);
       setMode("login");
       return;
     }
@@ -78,8 +108,8 @@ export function AuthPage() {
           <div className="auth-logo"><img className="pixel-img" src="/icons/icon-192.png" alt="Broto do EcoLevel" />EcoLevel</div>
           <p className="auth-slogan">Pequenas atitudes. Grandes evoluções.</p>
           <div className="auth-tabs" role="tablist" aria-label="Acesso à conta">
-            <button className={mode === "login" ? "auth-tab active" : "auth-tab"} type="button" role="tab" aria-selected={mode === "login"} onClick={() => { setMode("login"); setError(""); }}>Entrar</button>
-            <button className={mode === "register" ? "auth-tab active" : "auth-tab"} type="button" role="tab" aria-selected={mode === "register"} onClick={() => { setMode("register"); setError(""); setSuccess(""); }}>Cadastrar</button>
+            <button className={mode === "login" ? "auth-tab active" : "auth-tab"} type="button" role="tab" aria-selected={mode === "login"} onClick={() => { setMode("login"); setError(""); setShowResend(false); }}>Entrar</button>
+            <button className={mode === "register" ? "auth-tab active" : "auth-tab"} type="button" role="tab" aria-selected={mode === "register"} onClick={() => { setMode("register"); setError(""); setSuccess(""); setShowResend(false); }}>Cadastrar</button>
           </div>
           {success ? <p className="panel panel-success" role="status">{success}</p> : null}
           <form onSubmit={submit} noValidate>
@@ -88,6 +118,7 @@ export function AuthPage() {
             <label className="form-label">Senha<input className="form-input" type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={8} required /></label>
             {mode === "register" ? <label className="form-label">Confirmar senha<input className="form-input" type="password" value={confirm} onChange={(event) => setConfirm(event.target.value)} autoComplete="new-password" required /></label> : null}
             <p className="form-error" role="alert">{error}</p>
+            {showResend ? <button className="btn btn-secondary btn-sm" type="button" onClick={resendConfirmation} disabled={resendLoading}>{resendLoading ? "Reenviando…" : "Reenviar e-mail de confirmação"}</button> : null}
             <button className="btn btn-primary" type="submit" disabled={loading}>{loading ? "Carregando…" : mode === "login" ? "Entrar na minha vila" : "Criar minha conta"}</button>
           </form>
           <p className="form-note">Seu XP é simbólico e representa apenas seu progresso no jogo.</p>
