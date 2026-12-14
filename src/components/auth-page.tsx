@@ -4,6 +4,25 @@ import { supabase } from "@/integrations/supabase/client";
 import { VillageCanvas } from "./village-canvas";
 import { PixelIcon } from "./pixel-icon";
 
+function authErrorMessage(error: { code?: string | undefined; status?: number | undefined; message: string }, mode: "login" | "register") {
+  if (error.status === 429 || error.code === "over_request_rate_limit" || error.code === "over_email_send_rate_limit") {
+    return "Muitas tentativas seguidas. Aguarde um minuto e tente novamente.";
+  }
+  if (mode === "register") {
+    if (error.code === "weak_password" || error.message.toLowerCase().includes("weak")) {
+      return "Essa senha é muito comum e fácil de adivinhar. Escolha outra, misturando letras, números e símbolos.";
+    }
+    if (error.code === "user_already_exists" || error.code === "email_exists" || error.message.includes("already")) {
+      return "Este e-mail já está cadastrado. Use a aba Entrar.";
+    }
+    return "Não foi possível criar sua conta. Tente novamente.";
+  }
+  if (error.code === "invalid_credentials") {
+    return "E-mail ou senha incorretos. Se o cadastro mostrou algum erro, a conta ainda não foi criada: use a aba Cadastrar.";
+  }
+  return "Não foi possível entrar agora. Tente novamente em instantes.";
+}
+
 export function AuthPage() {
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as { redirect?: string };
@@ -65,7 +84,7 @@ export function AuthPage() {
           setError("Seu e-mail ainda não foi confirmado. Abra a mensagem que enviamos e clique no link de confirmação.");
           setShowResend(true);
         } else {
-          setError("E-mail ou senha incorretos. Confira os dados e tente novamente.");
+          setError(authErrorMessage(authError, "login"));
         }
         setLoading(false);
         return;
@@ -80,7 +99,11 @@ export function AuthPage() {
     });
     setLoading(false);
     if (authError) {
-      setError(authError.message.includes("already") ? "Este e-mail já está cadastrado." : "Não foi possível criar sua conta. Tente novamente.");
+      setError(authErrorMessage(authError, "register"));
+      return;
+    }
+    if (data.user && data.user.identities?.length === 0) {
+      setError("Este e-mail já está cadastrado. Use a aba Entrar.");
       return;
     }
     if (!data.session) {
