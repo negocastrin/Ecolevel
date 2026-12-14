@@ -1,0 +1,98 @@
+import { useEffect, useState, type FormEvent } from "react";
+import { useNavigate, useSearch } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
+import { VillageCanvas } from "./village-canvas";
+import { PixelIcon } from "./pixel-icon";
+
+export function AuthPage() {
+  const navigate = useNavigate();
+  const search = useSearch({ strict: false }) as { redirect?: string };
+  const destination = search.redirect?.startsWith("/") && !search.redirect.startsWith("//") ? search.redirect : "/dashboard";
+  const [mode, setMode] = useState<"login" | "register">("login");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    void supabase.auth.getSession().then(({ data }) => {
+      if (data.session) void navigate({ href: destination, replace: true });
+    });
+  }, [navigate]);
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    setError("");
+    setSuccess("");
+    if (!email.includes("@")) return setError("Informe um e-mail válido.");
+    if (mode === "register") {
+      if (name.trim().length < 2) return setError("Informe seu nome.");
+      if (password.length < 8) return setError("A senha deve ter pelo menos 8 caracteres.");
+      if (password !== confirm) return setError("As senhas não coincidem.");
+    }
+    setLoading(true);
+    if (mode === "login") {
+      const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      if (authError) {
+        setError("E-mail ou senha incorretos. Se você acabou de se cadastrar, confirme seu e-mail.");
+        setLoading(false);
+        return;
+      }
+      await navigate({ href: destination });
+      return;
+    }
+    const { data, error: authError } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: { data: { name: name.trim() }, emailRedirectTo: window.location.origin },
+    });
+    setLoading(false);
+    if (authError) {
+      setError(authError.message.includes("already") ? "Este e-mail já está cadastrado." : "Não foi possível criar sua conta. Tente novamente.");
+      return;
+    }
+    if (!data.session) {
+      setSuccess("Conta criada! Abra o e-mail que enviamos para confirmar seu cadastro e depois entre no EcoLevel.");
+      setMode("login");
+      return;
+    }
+    await navigate({ href: destination });
+  };
+
+  return (
+    <div className="auth-page">
+      <section className="auth-showcase" aria-label="Apresentação do EcoLevel">
+        <div className="auth-showcase-content">
+          <div className="app-brand"><img className="pixel-img" src="/icons/icon-192.png" alt="" />EcoLevel</div>
+          <h1>Sua atitude de hoje constrói o mundo de amanhã.</h1>
+          <p>Complete missões sustentáveis, evolua sua comunidade e cultive novos hábitos — um passo de cada vez.</p>
+          <div className="village-frame"><VillageCanvas stage={3} /></div>
+          <div className="progress-meta"><span className="tag tag-light"><PixelIcon name="house" />Vila em evolução</span><span className="xp-text">ETAPA 3/3</span></div>
+        </div>
+      </section>
+      <main className="auth-form-side">
+        <div className="panel auth-card">
+          <div className="auth-logo"><img className="pixel-img" src="/icons/icon-192.png" alt="Broto do EcoLevel" />EcoLevel</div>
+          <p className="auth-slogan">Pequenas atitudes. Grandes evoluções.</p>
+          <div className="auth-tabs" role="tablist" aria-label="Acesso à conta">
+            <button className={mode === "login" ? "auth-tab active" : "auth-tab"} type="button" role="tab" aria-selected={mode === "login"} onClick={() => { setMode("login"); setError(""); }}>Entrar</button>
+            <button className={mode === "register" ? "auth-tab active" : "auth-tab"} type="button" role="tab" aria-selected={mode === "register"} onClick={() => { setMode("register"); setError(""); setSuccess(""); }}>Cadastrar</button>
+          </div>
+          {success ? <p className="panel panel-success" role="status">{success}</p> : null}
+          <form onSubmit={submit} noValidate>
+            {mode === "register" ? <label className="form-label">Nome<input className="form-input" value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" maxLength={60} required /></label> : null}
+            <label className="form-label">E-mail<input className="form-input" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required /></label>
+            <label className="form-label">Senha<input className="form-input" type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={8} required /></label>
+            {mode === "register" ? <label className="form-label">Confirmar senha<input className="form-input" type="password" value={confirm} onChange={(event) => setConfirm(event.target.value)} autoComplete="new-password" required /></label> : null}
+            <p className="form-error" role="alert">{error}</p>
+            <button className="btn btn-primary" type="submit" disabled={loading}>{loading ? "Carregando…" : mode === "login" ? "Entrar na minha vila" : "Criar minha conta"}</button>
+          </form>
+          <p className="form-note">Seu XP é simbólico e representa apenas seu progresso no jogo.</p>
+        </div>
+      </main>
+    </div>
+  );
+}

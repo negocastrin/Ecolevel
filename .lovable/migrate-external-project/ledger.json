@@ -1,0 +1,20 @@
+[
+  {"capability":"application_code","source":"ecolevel.zip PHP/HTML/CSS/JavaScript application","outcome":"recreated as TanStack Start application","status":"verified","next_action":"None."},
+  {"capability":"database_schema","source":"sql/ecolevel.sql MySQL schema","outcome":"moved to Lovable Cloud PostgreSQL with grants and RLS","status":"verified","next_action":"None."},
+  {"capability":"application_records","source":"No application record export supplied","outcome":"schema ready; existing records not imported","status":"pending","next_action":"Supply per-table CSV or JSON exports from the previous MySQL database."},
+  {"capability":"auth_identities","source":"users table and PHP session authentication","outcome":"new accounts use verified Lovable Cloud Auth; existing identities not imported","status":"pending","next_action":"Supply user export with original IDs and email addresses for verified first-login linking."},
+  {"capability":"authorization","source":"Per-user missions, XP and group ownership checks in api.php","outcome":"enforced through Auth, RLS and atomic protected functions","status":"verified","next_action":"None."},
+  {"capability":"uploaded_files","source":"No user upload storage detected","outcome":"not applicable","status":"verified","next_action":"None."},
+  {"capability":"official_mission_catalog","source":"SQL seed data and missions UI","outcome":"15 official missions migrated and browser-verified","status":"verified","next_action":"None."},
+  {"capability":"personal_missions","source":"api.php personal mission CRUD","outcome":"create, edit, archive and completion recreated","status":"verified","next_action":"None."},
+  {"capability":"xp_progression","source":"mission_completions and users.xp","outcome":"XP rules, daily limits and duplicate protection recreated","status":"verified","next_action":"None."},
+  {"capability":"virtual_village","source":"assets/js/village.js canvas renderer","outcome":"three responsive animated pixel-art stages recreated","status":"verified","next_action":"None."},
+  {"capability":"groups_and_collective_missions","source":"eco_groups, memberships, challenges and completions","outcome":"creation, invites, membership, owner challenges and shared progress recreated","status":"verified","next_action":"None."},
+  {"capability":"public_endpoints","source":"api.php session-authenticated JSON endpoint","outcome":"replaced with authenticated server functions","status":"verified","next_action":"None."},
+  {"capability":"external_providers","source":"No compatible external service detected","outcome":"not applicable","status":"verified","next_action":"None."},
+  {"capability":"callbacks_webhooks_schedules","source":"None detected","outcome":"not applicable","status":"verified","next_action":"None."},
+  {"capability":"secrets","source":"No production credentials in archive","outcome":"managed Cloud configuration only","status":"verified","next_action":"None."},
+  {"capability":"installable_pwa","source":"manifest.json, icons and service worker","outcome":"manifest, icons and guarded generated offline worker implemented","status":"pending","next_action":"Publish and verify installation and offline navigation on the public URL."},
+  {"capability":"cutover","source":"InfinityFree PHP/MySQL deployment plan","outcome":"Lovable preview active; publishing remains a user action","status":"pending","next_action":"Publish the app when ready."},
+  {"capability":"verification","source":"Requested functional, persistence, responsive and PWA tests","outcome":"unit tests and authenticated desktop/mobile browser flows passed; offline publish check pending","status":"verified","next_action":"Verify offline after publishing."}
+]

@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedAppRouteRouteImport } from './routes/_authenticated/_app/route'
+import { Route as AuthenticatedAppDashboardRouteImport } from './routes/_authenticated/_app/dashboard'
+import { Route as AuthenticatedAppGroupsRouteImport } from './routes/_authenticated/_app/groups'
+import { Route as AuthenticatedAppMissionFormRouteImport } from './routes/_authenticated/_app/mission-form'
+import { Route as AuthenticatedAppMissionsRouteImport } from './routes/_authenticated/_app/missions'
+import { Route as AuthenticatedAppVillageRouteImport } from './routes/_authenticated/_app/village'
+import { Route as AuthenticatedAppGroupMissionsMissionIdRouteImport } from './routes/_authenticated/_app/group-missions.$missionId'
+import { Route as AuthenticatedAppGroupsGroupIdRouteImport } from './routes/_authenticated/_app/groups_.$groupId'
+import { Route as AuthenticatedAppMissionFormMissionIdRouteImport } from './routes/_authenticated/_app/mission-form_.$missionId'
+import { Route as AuthenticatedAppMissionsMissionIdRouteImport } from './routes/_authenticated/_app/missions_.$missionId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAppRouteRoute = AuthenticatedAppRouteRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAppDashboardRoute =
+  AuthenticatedAppDashboardRouteImport.update({
+    id: '/dashboard',
+    path: '/dashboard',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
+const AuthenticatedAppGroupsRoute = AuthenticatedAppGroupsRouteImport.update({
+  id: '/groups',
+  path: '/groups',
+  getParentRoute: () => AuthenticatedAppRouteRoute,
+} as any)
+const AuthenticatedAppMissionFormRoute =
+  AuthenticatedAppMissionFormRouteImport.update({
+    id: '/mission-form',
+    path: '/mission-form',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
+const AuthenticatedAppMissionsRoute =
+  AuthenticatedAppMissionsRouteImport.update({
+    id: '/missions',
+    path: '/missions',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
+const AuthenticatedAppVillageRoute = AuthenticatedAppVillageRouteImport.update({
+  id: '/village',
+  path: '/village',
+  getParentRoute: () => AuthenticatedAppRouteRoute,
+} as any)
+const AuthenticatedAppGroupMissionsMissionIdRoute =
+  AuthenticatedAppGroupMissionsMissionIdRouteImport.update({
+    id: '/group-missions/$missionId',
+    path: '/group-missions/$missionId',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
+const AuthenticatedAppGroupsGroupIdRoute =
+  AuthenticatedAppGroupsGroupIdRouteImport.update({
+    id: '/groups_/$groupId',
+    path: '/groups/$groupId',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
+const AuthenticatedAppMissionFormMissionIdRoute =
+  AuthenticatedAppMissionFormMissionIdRouteImport.update({
+    id: '/mission-form_/$missionId',
+    path: '/mission-form/$missionId',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
+const AuthenticatedAppMissionsMissionIdRoute =
+  AuthenticatedAppMissionsMissionIdRouteImport.update({
+    id: '/missions_/$missionId',
+    path: '/missions/$missionId',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/dashboard': typeof AuthenticatedAppDashboardRoute
+  '/groups': typeof AuthenticatedAppGroupsRoute
+  '/mission-form': typeof AuthenticatedAppMissionFormRoute
+  '/missions': typeof AuthenticatedAppMissionsRoute
+  '/village': typeof AuthenticatedAppVillageRoute
+  '/group-missions/$missionId': typeof AuthenticatedAppGroupMissionsMissionIdRoute
+  '/groups/$groupId': typeof AuthenticatedAppGroupsGroupIdRoute
+  '/mission-form/$missionId': typeof AuthenticatedAppMissionFormMissionIdRoute
+  '/missions/$missionId': typeof AuthenticatedAppMissionsMissionIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/dashboard': typeof AuthenticatedAppDashboardRoute
+  '/groups': typeof AuthenticatedAppGroupsRoute
+  '/mission-form': typeof AuthenticatedAppMissionFormRoute
+  '/missions': typeof AuthenticatedAppMissionsRoute
+  '/village': typeof AuthenticatedAppVillageRoute
+  '/group-missions/$missionId': typeof AuthenticatedAppGroupMissionsMissionIdRoute
+  '/groups/$groupId': typeof AuthenticatedAppGroupsGroupIdRoute
+  '/mission-form/$missionId': typeof AuthenticatedAppMissionFormMissionIdRoute
+  '/missions/$missionId': typeof AuthenticatedAppMissionsMissionIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/_app': typeof AuthenticatedAppRouteRouteWithChildren
+  '/_authenticated/_app/dashboard': typeof AuthenticatedAppDashboardRoute
+  '/_authenticated/_app/groups': typeof AuthenticatedAppGroupsRoute
+  '/_authenticated/_app/mission-form': typeof AuthenticatedAppMissionFormRoute
+  '/_authenticated/_app/missions': typeof AuthenticatedAppMissionsRoute
+  '/_authenticated/_app/village': typeof AuthenticatedAppVillageRoute
+  '/_authenticated/_app/group-missions/$missionId': typeof AuthenticatedAppGroupMissionsMissionIdRoute
+  '/_authenticated/_app/groups_/$groupId': typeof AuthenticatedAppGroupsGroupIdRoute
+  '/_authenticated/_app/mission-form_/$missionId': typeof AuthenticatedAppMissionFormMissionIdRoute
+  '/_authenticated/_app/missions_/$missionId': typeof AuthenticatedAppMissionsMissionIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/dashboard'
+    | '/groups'
+    | '/mission-form'
+    | '/missions'
+    | '/village'
+    | '/group-missions/$missionId'
+    | '/groups/$groupId'
+    | '/mission-form/$missionId'
+    | '/missions/$missionId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/dashboard'
+    | '/groups'
+    | '/mission-form'
+    | '/missions'
+    | '/village'
+    | '/group-missions/$missionId'
+    | '/groups/$groupId'
+    | '/mission-form/$missionId'
+    | '/missions/$missionId'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/_app'
+    | '/_authenticated/_app/dashboard'
+    | '/_authenticated/_app/groups'
+    | '/_authenticated/_app/mission-form'
+    | '/_authenticated/_app/missions'
+    | '/_authenticated/_app/village'
+    | '/_authenticated/_app/group-missions/$missionId'
+    | '/_authenticated/_app/groups_/$groupId'
+    | '/_authenticated/_app/mission-form_/$missionId'
+    | '/_authenticated/_app/missions_/$missionId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,140 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/_app': {
+      id: '/_authenticated/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedAppRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/_app/dashboard': {
+      id: '/_authenticated/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedAppDashboardRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/_app/groups': {
+      id: '/_authenticated/_app/groups'
+      path: '/groups'
+      fullPath: '/groups'
+      preLoaderRoute: typeof AuthenticatedAppGroupsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/_app/mission-form': {
+      id: '/_authenticated/_app/mission-form'
+      path: '/mission-form'
+      fullPath: '/mission-form'
+      preLoaderRoute: typeof AuthenticatedAppMissionFormRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/_app/missions': {
+      id: '/_authenticated/_app/missions'
+      path: '/missions'
+      fullPath: '/missions'
+      preLoaderRoute: typeof AuthenticatedAppMissionsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/_app/village': {
+      id: '/_authenticated/_app/village'
+      path: '/village'
+      fullPath: '/village'
+      preLoaderRoute: typeof AuthenticatedAppVillageRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/_app/group-missions/$missionId': {
+      id: '/_authenticated/_app/group-missions/$missionId'
+      path: '/group-missions/$missionId'
+      fullPath: '/group-missions/$missionId'
+      preLoaderRoute: typeof AuthenticatedAppGroupMissionsMissionIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/_app/groups_/$groupId': {
+      id: '/_authenticated/_app/groups_/$groupId'
+      path: '/groups/$groupId'
+      fullPath: '/groups/$groupId'
+      preLoaderRoute: typeof AuthenticatedAppGroupsGroupIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/_app/mission-form_/$missionId': {
+      id: '/_authenticated/_app/mission-form_/$missionId'
+      path: '/mission-form/$missionId'
+      fullPath: '/mission-form/$missionId'
+      preLoaderRoute: typeof AuthenticatedAppMissionFormMissionIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/_app/missions_/$missionId': {
+      id: '/_authenticated/_app/missions_/$missionId'
+      path: '/missions/$missionId'
+      fullPath: '/missions/$missionId'
+      preLoaderRoute: typeof AuthenticatedAppMissionsMissionIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
   }
 }
 
+interface AuthenticatedAppRouteRouteChildren {
+  AuthenticatedAppDashboardRoute: typeof AuthenticatedAppDashboardRoute
+  AuthenticatedAppGroupsRoute: typeof AuthenticatedAppGroupsRoute
+  AuthenticatedAppMissionFormRoute: typeof AuthenticatedAppMissionFormRoute
+  AuthenticatedAppMissionsRoute: typeof AuthenticatedAppMissionsRoute
+  AuthenticatedAppVillageRoute: typeof AuthenticatedAppVillageRoute
+  AuthenticatedAppGroupMissionsMissionIdRoute: typeof AuthenticatedAppGroupMissionsMissionIdRoute
+  AuthenticatedAppGroupsGroupIdRoute: typeof AuthenticatedAppGroupsGroupIdRoute
+  AuthenticatedAppMissionFormMissionIdRoute: typeof AuthenticatedAppMissionFormMissionIdRoute
+  AuthenticatedAppMissionsMissionIdRoute: typeof AuthenticatedAppMissionsMissionIdRoute
+}
+
+const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
+  AuthenticatedAppDashboardRoute: AuthenticatedAppDashboardRoute,
+  AuthenticatedAppGroupsRoute: AuthenticatedAppGroupsRoute,
+  AuthenticatedAppMissionFormRoute: AuthenticatedAppMissionFormRoute,
+  AuthenticatedAppMissionsRoute: AuthenticatedAppMissionsRoute,
+  AuthenticatedAppVillageRoute: AuthenticatedAppVillageRoute,
+  AuthenticatedAppGroupMissionsMissionIdRoute:
+    AuthenticatedAppGroupMissionsMissionIdRoute,
+  AuthenticatedAppGroupsGroupIdRoute: AuthenticatedAppGroupsGroupIdRoute,
+  AuthenticatedAppMissionFormMissionIdRoute:
+    AuthenticatedAppMissionFormMissionIdRoute,
+  AuthenticatedAppMissionsMissionIdRoute:
+    AuthenticatedAppMissionsMissionIdRoute,
+}
+
+const AuthenticatedAppRouteRouteWithChildren =
+  AuthenticatedAppRouteRoute._addFileChildren(
+    AuthenticatedAppRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAppRouteRoute: typeof AuthenticatedAppRouteRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAppRouteRoute: AuthenticatedAppRouteRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

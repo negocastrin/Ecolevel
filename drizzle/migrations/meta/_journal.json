@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797260547186,
+      "tag": "0000_create_ecolevel_game",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797260567078,
+      "tag": "0001_merge_profile_read_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797261248480,
+      "tag": "0002_fix_group_invite_code_generation",
+      "breakpoints": true
+    }
+  ]
+}

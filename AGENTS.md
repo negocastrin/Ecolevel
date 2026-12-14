@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## EcoLevel architecture
+
+- Use TanStack Start server functions with Lovable Cloud for all application reads and writes; private operations must require an authenticated caller because route guards alone do not protect RPC endpoints.
+- Keep XP awards and duplicate prevention atomic in database functions; the browser only requests completion and never writes XP directly.
+- Keep the virtual village as a responsive canvas renderer driven by calculated progression, with artwork colors supplied by semantic CSS tokens.
+- Register the generated PWA worker only through the guarded wrapper so editor and preview contexts never retain offline caches.
